@@ -1,0 +1,153 @@
+
+/* admin  */
+#menu-admin {
+	background: #fff;
+	padding: 0 0 0 2%;
+	border-radius: 8px 8px 0 0;
+	border: 0 solid #aaaaaa;
+	border-bottom-width: 1px;
+	width: 102%;
+	display: block;
+	float: left;
+	clear: both;
+	margin-bottom: 20px;
+	margin-left: -2%;
+	
+}
+#menu-admin .no-active {
+	
+	float: left;
+	cursor: pointer;
+	margin: 0 0 -1px 0;
+	width: 25%;
+	max-width: 270px;
+	min-width: 150px;
+	background: #e6e6e6 url(images/ui-bg_glass_75_e6e6e6_1x400.png) 50% 50% repeat-x;
+	border: 1px solid #d3d3d3;
+	border-bottom-width: 0;
+	border-radius: 2px 10px 0 0;
+	font-weight: bold;
+	font-family: Verdana, Arial, sans-serif;
+	font-size: 14px;
+	color: #212121;
+}
+#menu-admin .active {
+	
+	float: left;
+	cursor: pointer;
+	margin: 0 0 -1px 0;
+	width: 25%;
+	max-width: 270px;
+	min-width: 150px;
+	background: #fff none repeat scroll 0 0;
+	border: 1px solid #aaaaaa;
+	border-bottom-color: #fff;
+	border-radius: 2px 10px 0 0;
+	font-weight: bold;
+	font-family: Verdana, Arial, sans-serif;
+	font-size: 14px;
+	color: #212121;
+}
+
+#menu-admin .no-active a, #menu-admin .active a {
+	color: inherit;
+	padding: 10px 15px 5px 15px;
+	display: block;
+}
+/* Sub-menu admin  */
+#submenu-admin {
+	background: transparent;
+	padding: 0;
+	width: 100%;
+	display: block;
+	clear: both;
+	margin-bottom: 20px;
+}
+#submenu-admin::after {
+	float: none;
+	content: ".";
+	visibility: hidden;
+	display: block;
+	height: 0;
+	clear: both;
+}
+#submenu-admin .no-active, #submenu-admin .active {
+	
+	float: left;
+	cursor: pointer;
+	margin: 0;
+	min-width: 150px;
+	background: #e6e6e6 url(images/ui-bg_glass_75_e6e6e6_1x400.png) 50% 50% repeat-x;
+	border: 1px solid #d3d3d3;
+	border-radius: 2px 15px 2px 15px;
+	font-family: Verdana, Arial, sans-serif;
+}
+
+#submenu-admin .no-active {
+	font-size: 14px;	
+	color: #555;
+}
+
+#submenu-admin .active {
+	font-size: 16px;
+	color: #212121;
+	text-transform: uppercase;
+}
+
+#submenu-admin .no-active a, #submenu-admin .active a {
+	color: inherit;
+	line-height: 40px;
+	padding: 5px 15px;
+	display: block;
+}
+
+/* Sub-menu admin report user  */
+#submenu-report-user {
+	background: transparent;
+	padding: 0;
+	width: 100%;
+	display: block;
+	clear: both;
+	margin-bottom: 20px;
+}/**/
+#submenu-report-user::after {
+	float: none;
+	content: ".";
+	visibility: hidden;
+	display: block;
+	height: 0;
+	clear: both;
+}
+#submenu-report-user .no-active, #submenu-report-user .active {
+	
+	float: left;
+	cursor: pointer;
+	margin: 0;
+	font-family: Verdana, Arial, sans-serif;
+}
+
+#submenu-report-user .no-active {
+	color: #212121;
+}
+
+#submenu-report-user .active {
+	color: #0f1161;
+	text-transform: uppercase;
+}
+
+#submenu-report-user .no-active a, #submenu-report-user .active a {
+	color: inherit;
+	font-size: 14px;
+	line-height: 40px;
+	padding: 5px 15px;
+	display: block;
+}
+
+#submenu-report-user .active a::before {
+	content: '\25c9  ';
+	font-size: 18px;
+}
+#submenu-report-user .no-active a::before {
+	content: '\25cb  ';
+	font-size: 18px;
+}
