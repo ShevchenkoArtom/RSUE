@@ -1,0 +1,167 @@
+
+function EditEduProj(id, name_subj, name_proj, mark, type_proj, refile, file)
+{
+	
+	document.getElementById('gr_add_project').style.display = 'block';
+	document.getElementById('btn_new_pr').style.display = 'none';
+	document.getElementById('err_pr').style.display = 'none';
+	
+	document.getElementById('id_proj_edit').value = id;
+	document.getElementById('name_subject').value = name_subj;
+	document.getElementById('name_pr').value = name_proj;
+	document.getElementById('pr_mark').value = mark;
+	
+	if (type_proj)
+		document.getElementById('type_project').options[type_proj].selected = true;
+	else
+		document.getElementById('type_project').options[0].selected = true;
+	
+	if (refile)
+	{
+		HideNewFileArea('div_new_refile_proj');
+		ShowFileLink('old_refProj', '/download.php?filename='+refile);
+	}
+	else
+	{
+		ShowNewFileArea('div_new_refile_proj');
+		HideFileLink("old_refProj");
+	}
+	
+	if (file)
+	{
+		HideNewFileArea('div_new_file_proj');
+		ShowFileLink('old_fProj', '/download.php?filename='+file);
+	}
+	else
+	{
+		ShowNewFileArea('div_new_file_proj');
+		HideFileLink("old_fProj");
+	}
+}
+
+function DelItemProj(id_proj, proj_file, proj_refile)
+{
+	document.getElementById('id_proj_del').value = id_proj;
+	document.getElementById('proj_file').value = proj_file;
+	document.getElementById('proj_refile').value = proj_refile;
+	document.forms["form3_1_del"].submit();
+}
+
+function SetErrEduProj(err_msg)
+{
+	document.getElementById('err_pr').style.display = 'block';
+	document.getElementById('err_pr').innerHTML = err_msg; 
+}
+
+function CancelPr()
+{
+	document.getElementById('gr_add_project').style.display = 'none';
+	document.getElementById('btn_new_pr').style.display = 'block';
+	document.getElementById('err_pr').style.display = 'none';
+	
+	document.getElementById('id_proj_edit').value = 0;
+	document.getElementById('name_subject').value = "";
+	document.getElementById('name_pr').value = "";
+	document.getElementById('pr_mark').value = "";
+	document.getElementById('type_project').options[0].selected = true;
+	
+	ShowNewFileArea('div_new_refile_proj');
+	HideFileLink("old_refProj");
+	document.getElementById("is_del_old_refProj").value = 0;
+	
+	ShowNewFileArea('div_new_file_proj');
+	HideFileLink("old_fProj");
+	document.getElementById("is_del_old_fProj").value = 0;
+	
+}
+function OpenPr()
+{
+	document.getElementById('gr_add_project').style.display = 'block';
+	document.getElementById('btn_new_pr').style.display = 'none';
+}
+
+
+function SaveEduPr()
+{
+	document.getElementById('err_pr').style.display = 'none';
+	
+	var name_subj = $.trim(document.getElementById('name_subject').value);
+	var name_pr = $.trim(document.getElementById('name_pr').value);
+	var pr_mark = $.trim(document.getElementById('pr_mark').value);
+	
+	if (!name_pr || !name_subj)
+	{ 
+		SetErrEduProj("Заполните поля 'Название предмета по учебному плану' и 'Название работы'.");
+		return;
+	}
+	if (name_subj.length > 200)
+	{
+		SetErrEduProj('Строка "Название предмета по учебному плану" превышает допустимую длину 200 символов.');
+		return;
+	}
+	if (name_pr.length > 250)
+	{
+		SetErrEduProj('Строка "Название работы" превышает допустимую длину 250 символов.');
+		return; 
+	}
+	if (pr_mark.length > 50)
+	{
+		SetErrEduProj('Строка "Оценка" превышает допустимую длину 50 символов.');
+		return; 
+	}
+	if ((document.getElementById('file_pr').files[0]))
+	{
+		var result = NotValidateSizeFile("file_pr");
+		if (result) { SetErrEduProj("Ошибка загрузки файла проекта. "+ result); return; }
+		
+		var t_arr = [".doc", ".docx", ".pdf", ".zip"];
+		result = NotValidateTypeFile("file_pr", t_arr);
+		if (result) 
+		{ 
+			SetErrEduProj("Файл проекта. Вы загружаете запрещенный тип файла. Допустимые расширения: doc, docx, pdf, zip."); 
+			return; 
+		}
+	}
+	if ((document.getElementById('file1').files[0]))
+	{
+		var result = NotValidateSizeFile("file1");
+		if (result) { SetErrEduProj("Ошибка загрузки дополнительных файлов. "+ result); return; }
+		
+		var t_arr = [".doc", ".docx", ".pdf", ".png", ".jpg", ".jpeg", ".bmp", ".tiff"];
+		result = NotValidateTypeFile("file1", t_arr);
+		if (result) 
+		{ 
+			SetErrEduProj("Дополнительные файлы. Вы загружаете запрещенный тип файла. Допустимые расширения: doc, docx, pdf, png, jpg, jpeg, bmp, tiff."); 
+			return; 
+		}
+	}
+	
+	document.getElementById('validated_edu_pr').value = 1;
+	document.forms["gr_add_project"].submit();
+    
+}
+
+function DelFileProj()
+{
+	FileAreaClear('div_new_file_proj');
+}
+
+function DelOldFileProj()
+{
+	document.getElementById("is_del_old_fProj").value = 1;
+	HideFileLink('old_fProj');
+	ShowNewFileArea('div_new_file_proj');
+}
+
+function DelReFileProj()
+{
+	FileAreaClear('div_new_refile_proj');
+}
+
+function DelOldReFileProj()
+{
+	document.getElementById("is_del_old_refProj").value = 1;
+	HideFileLink('old_refProj');
+	ShowNewFileArea('div_new_refile_proj');
+}
+

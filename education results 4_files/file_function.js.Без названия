@@ -1,0 +1,150 @@
+
+function ends_string(str, sub)
+{
+	if (str.substring(str.length - sub.length) === sub) return true; else return false;
+}
+
+function ShowFileLink(name_obj_link, file_path)
+{
+	var obj = $("#"+name_obj_link);
+	obj.attr("href", file_path);
+	obj.parent().show();
+	
+	// var icon = '/images/';
+	// if (ends_string(file_path, ".pdf")) { icon += 'file_pdf.png'; }
+	// else if (ends_string(file_path, ".doc") || ends_string(file_path, ".docx"))  icon += 'file_word.png';
+	// else if (ends_string(file_path, ".png") || ends_string(file_path, ".jpg") || ends_string(file_path, ".jpeg") || ends_string(file_path, ".bmp") || ends_string(file_path, ".tiff")) 
+		// icon += 'file_image.png';
+	// else if (ends_string(file_path, ".zip")
+			// || ends_string(file_path, ".rar"))  icon += 'file_compressed.png';
+	// else if (ends_string(file_path, ".txt"))  icon += 'file_text.png';
+	// else icon += 'fileicon.png';
+	
+	// obj.find("img").attr("src", icon);
+}
+
+function HideFileLink(name_obj_link)
+{
+	$("#"+name_obj_link).parent().hide();
+}
+
+function ShowNewFileArea(name_area)
+{
+	$( "#"+name_area ).show();
+	
+	FileAreaClear(name_area);
+}
+
+function FileAreaClear(name_area)
+{
+	var obj = $( "#"+name_area ).find("div");
+	obj.find("input").removeAttr('value');
+	obj.find("div").text("Перетащите файл сюда");
+	
+	$( "#"+name_area ).find("a").hide();
+}
+
+function HideNewFileArea(name_area)
+{
+	$( "#"+name_area ).hide();
+}
+	
+
+function NotValidateTypeFile(name_obj, arr_type)
+{
+	var input = document.getElementById(name_obj);
+    if (input)
+	{
+        if (input.files[0])
+		{
+			var file = input.files[0];
+			var is_valid = true;
+			for (var i = 0; i < arr_type.length; i++)
+			{
+				if (ends_string(file.name.toLowerCase(), arr_type[i])) is_valid = false;
+			}
+			return is_valid;
+		}
+    }
+}
+function SettingsFileArea(name)
+{
+	var wrapper4_2 = $( "#"+name ).find("div"),
+        inp4_2 = wrapper4_2.find( "input" ),
+        btn4_2 = wrapper4_2.find( "button" ),
+        lbl4_2 = wrapper4_2.find( "div" );
+		
+	var link_del = $( "#"+name ).find("a");
+		
+    btn4_2.focus(function(){
+        inp4_2.focus()
+    });
+    // Crutches for the :focus style:
+    inp4_2.focus(function(){
+        wrapper4_2.addClass( "focus" );
+    }).blur(function(){
+        wrapper4_2.removeClass( "focus" );
+    });
+	
+	btn4_2.add( lbl4_2 ).click(function(){
+        inp4_2.click();
+    });
+	
+	btn4_2.focus(function(){
+        wrapper4_2.addClass( "focus" );
+    }).blur(function(){
+        wrapper4_2.removeClass( "focus" );
+    });
+	
+	var file_api = ( window.File && window.FileReader && window.FileList && window.Blob ) ? true : false;
+
+    inp4_2.change(function(){
+        lbl4_2.text( "Перетащите файл сюда" );
+		var file_name;
+        if( file_api && inp4_2[ 0 ].files[ 0 ] )
+            file_name = inp4_2[ 0 ].files[ 0 ].name;
+        else
+            file_name = inp4_2.val().replace( "C:\\fakepath\\", '' );
+
+        if( ! file_name.length )
+            return;
+
+        if( lbl4_2.is( ":visible" ) ){
+			link_del.show();
+			lbl4_2.text( file_name );
+			
+        }
+		else
+		{
+			link_del.show();
+			btn4_2.text( file_name );
+			
+		}
+		
+    }).change();
+}
+function NotValidateSizeFile(name_obj)
+{
+    if (!window.FileReader) {
+        return "The file API isn't supported on this browser yet.";
+    }
+	var input = document.getElementById(name_obj);
+    if (input)
+	{
+        if (input.files[0])
+		{
+			var file = input.files[0];
+			if (file.size > max_size_file_mb *1024*1024)
+			{
+				return "Размер файла превышает установленный лимит " + max_size_file_mb + " Мб";
+			}
+			else
+			{
+				return false;
+			}
+		}
+    }
+}
+
+
+
